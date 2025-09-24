@@ -15,7 +15,11 @@
 export function sumOfNumbersTo(destination) {
     console.log(destination)
     // write your code here
-    return 0
+    let numSum = 0
+    for (let i = 0; i <= destination; i++) {
+        numSum += i
+    }
+    return numSum
 }
 
 /**
@@ -29,11 +33,17 @@ export function sumOfNumbersTo(destination) {
 export function evenNumbersWithin(destination) {
     console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
+    let sum = 0 // Changed both declaration of sum and count to the "let" keyword
+    let count = 0
     const arrayOfEvenNumbers = []
 
-    // write your code here
+    for (let i = 0; i <= destination; i++) {
+        if (i % 2 === 0) {
+            arrayOfEvenNumbers.push(i)
+            count++
+            sum += i
+        }
+    }
 
     return {
         count,
@@ -59,8 +69,11 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
     console.log(arrayOfNumbers)
     const result = []
 
-    // write your code here
-
+    for (let i = 0; i < arrayOfNumbers.length; i++) {
+        const currentNum = arrayOfNumbers[i]
+        const farenheit = (currentNum * 9) / 5 + 32
+        result.push(Math.trunc(farenheit))
+    }
     return result
 }
 
@@ -76,12 +89,17 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
 export function oddNumbersWithin(destination) {
     console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
+    let sum = 0
+    let count = 0
     const arrayOfOddNumbers = []
 
-    // write your code here
-
+    for (let i = 0; i <= destination; i++) {
+        if (i % 2 === 1) {
+            count++
+            sum += i
+            arrayOfOddNumbers.push(i)
+        }
+    }
     return {
         count,
         sum,
@@ -101,11 +119,17 @@ export function oddNumbersWithin(destination) {
  */
 export function findMultiples(arrayOfNumbers, factor) {
     console.log(arrayOfNumbers, factor)
-    const sum = 0
-    const count = 0
+    let sum = 0
+    let count = 0
     const arrayOfMultiples = []
 
-    // write your code here
+    for (let i = 0; i < arrayOfNumbers.length; i++) {
+        if (arrayOfNumbers[i] % factor === 0) {
+            count++
+            sum += arrayOfNumbers[i]
+            arrayOfMultiples.push(arrayOfNumbers[i])
+        }
+    }
 
     return {
         count,
@@ -129,8 +153,24 @@ export function calculateFactorials(arrayOfNumbers) {
     console.log(arrayOfNumbers)
     const result = []
 
-    // write your code here
+    for (let i = 0; i < arrayOfNumbers.length; i++) {
+        let factorial
 
+        if (arrayOfNumbers[i] < 0) {
+            factorial = 0
+        }
+        else if (arrayOfNumbers[i] === 0) {
+            factorial = 1
+        }
+        else {
+            factorial = 1
+            for (let j = 1; j <= arrayOfNumbers[i]; j++) {
+                factorial *= j
+            }
+        }
+
+        result.push(factorial)
+    }
     return result
 }
 
@@ -146,11 +186,34 @@ export function calculateFactorials(arrayOfNumbers) {
  */
 export function findPrimeNumbers(arrayOfNumbers) {
     console.log(arrayOfNumbers)
-    const sum = 0
-    const count = 0
+
     const arrayOfPrimes = []
 
-    // write your code here
+    // helper function to check primality
+    function isPrime(n) {
+        if (n <= 1)
+            return false // not prime
+        if (n === 2)
+            return true // 2 is prime
+        if (n % 2 === 0)
+            return false // even numbers > 2 are not prime
+
+        // check divisors up to √n
+        for (let i = 3; i <= Math.sqrt(n); i += 2) {
+            if (n % i === 0)
+                return false
+        }
+        return true
+    }
+
+    for (let i = 0; i < arrayOfNumbers.length; i++) {
+        if (isPrime(arrayOfNumbers[i])) {
+            arrayOfPrimes.push(arrayOfNumbers[i])
+        }
+    }
+
+    const count = arrayOfPrimes.length
+    const sum = arrayOfPrimes.reduce((acc, val) => acc + val, 0)
 
     return {
         count,
@@ -171,8 +234,9 @@ export function doubleTheValues(arrayOfNumbers) {
     console.log(arrayOfNumbers)
     const result = []
 
-    // write your code here
-
+    for (let i = 0; i < arrayOfNumbers.length; i++) {
+        result.push(arrayOfNumbers[i] * 2)
+    }
     return result
 }
 
